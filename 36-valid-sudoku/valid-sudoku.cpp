@@ -1,42 +1,41 @@
 class Solution {
 public:
     bool isValidSudoku(vector<vector<char>>& board) {
-        int box;      //range =[0,8]
-        // int row,col;  //range =[0,8]
-        unordered_map<char,int> boxhash[9],rowhash[9],colhash[9];
+        bool boxhash[9][9] = {};
+        bool rowhash[9][9] = {};
+        bool colhash[9][9] = {};
 
-    
-    for(int i=0;i<9;i++){
-        for(int j=0;j<9;j++){
-            if(board[i][j]!='.'){
-                box = (i/3)*3 + (j/3);
-                //check box 
-                if(boxhash[box][board[i][j]]!=1){
-                    boxhash[box][board[i][j]]=1;
-                }
-                else if(boxhash[box][board[i][j]]==1){
-                    return false;
-                }
-                //checkrow
-                int row=i;
-                if(rowhash[row][board[i][j]]!=1){
-                    rowhash[row][board[i][j]]=1;
-                }
-                else if(rowhash[row][board[i][j]]==1){
-                    return false;
-                }
-                //check col
-                int col=j;
-                if(colhash[col][board[i][j]]!=1){
-                    colhash[col][board[i][j]]=1;
-                }
-                else if(colhash[col][board[i][j]]==1){
-                    return false;
-                }
+        int box;
 
+        for(int i=0;i<9;i++){
+            for(int j=0;j<9;j++){
+                if(board[i][j]!='.'){
+
+                    int digit = board[i][j]-'1';
+                    box = (i/3)*3 + (j/3);
+
+                    // check box
+                    if(boxhash[box][digit]){
+                        return false;
+                    }
+                    boxhash[box][digit]=true;
+
+                    // check row
+                    int row=i;
+                    if(rowhash[row][digit]){
+                        return false;
+                    }
+                    rowhash[row][digit]=true;
+
+                    // check col
+                    int col=j;
+                    if(colhash[col][digit]){
+                        return false;
+                    }
+                    colhash[col][digit]=true;
+                }
             }
         }
-    }
 
         return true;
     }
